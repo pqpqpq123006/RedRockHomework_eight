@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+</head>
+
+<body>
+    <script>
+        const cityName = 'Chongqing'
+        const apiKey = '88a44a1a251d620cb36549ebd64c8dc2'
+        const weatherApi = 'https://api.openweathermap.org/data/2.5/weather?q=${cityName}&appid=${apiKey}&units=metric&lang=zh_cn'
+        axios.get(weatherApi).then((response) => {
+            const weaData = response.data
+            console.log(`气温：${weaData.temp}`)
+            console.log(`天气：${weaData.weather[0].description}`)
+            console.log(`天气（英）：${weaData.weather[0].main}`)
+        }).catch((err) => {
+            console.error(`${err.name}:${err.message}`)
+        })
+    </script>
+</body>
+
+</html>

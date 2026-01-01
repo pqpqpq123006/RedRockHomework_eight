@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <!-- 引入axio的CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+</head>
+
+<body>
+
+    <script>
+        const githubUserName = "pqpqpq123006";
+        const apiUrl = `https://api.github.com/users/${githubUserName}`;
+
+        //Axios GET 快捷方法
+        axios.get(apiUrl)
+            .then((response) => {
+                //axios自动解析json,直接通过 response.data 获取
+                const userInfo = response.data;
+                console.log("你的 GitHub 用户信息：", userInfo);
+                console.log("个人主页：", userInfo.html_url);
+                console.log("简介：", userInfo.bio);
+                console.log("创建时间：", userInfo.created_at);
+            })
+            .catch((error) => {
+                console.error("请求出错：", error.message);
+            });</script>
+</body>
+
+</html>
